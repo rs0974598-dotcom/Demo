@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pokémon – Pikachu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700;900&display=swap"
+        rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --yellow: #FFC107;
+            --yellow-dark: #e8a800;
+            --yellow-light: #FFF8DC;
+            --cream: #FFF5CC;
+            --black: #111111;
+            --grey: #888;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        .card {
+            width: 100vw;
+            height: 100vh;
+            max-width: 1280px;
+            max-height: 800px;
+            display: grid;
+            grid-template-columns: 62% 38%;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.18);
+            position: relative;
+        }
+
+        /* ── LEFT PANEL ── */
+        .left {
+            background: var(--yellow);
+            padding: 44px 52px 44px 52px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            animation: fadeSlideIn 0.8s ease both;
+        }
+
+        @keyframes fadeSlideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Pokéball watermark */
+        .left::after {
+            content: '';
+            position: absolute;
+            bottom: -60px;
+            left: -40px;
+            width: 340px;
+            height: 340px;
+            border-radius: 50%;
+            border: 40px solid rgba(0, 0, 0, 0.08);
+            pointer-events: none;
+        }
+
+        .left::before {
+            content: '';
+            position: absolute;
+            bottom: 95px;
+            left: -40px;
+            width: 340px;
+            height: 8px;
+            background: rgba(0, 0, 0, 0.08);
+            z-index: 1;
+        }
+
+        /* Pokéball inner circle */
+        .pokeball-center {
+            position: absolute;
+            bottom: 10px;
+            left: 105px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 8px solid rgba(0, 0, 0, 0.08);
+            background: rgba(0, 0, 0, 0.05);
+            z-index: 1;
+        }
+
+        /* ── LOGO ── */
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0;
+            animation: fadeSlideIn 0.8s 0.1s ease both;
+        }
+
+        .logo-text {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 38px;
+            letter-spacing: 2px;
+            color: #2563eb;
+            text-shadow:
+                -2px -2px 0 #fff,
+                2px -2px 0 #fff,
+                -2px 2px 0 #fff,
+                2px 2px 0 #fff,
+                0 3px 0 #1e3a8a;
+            background: linear-gradient(160deg, #60a5fa 0%, #2563eb 60%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 2px 0 #1e3a8a);
+        }
+
+        .logo-ball {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: conic-gradient(#ef4444 180deg, #fff 180deg);
+            border: 2px solid #111;
+            position: relative;
+            margin-left: 6px;
+        }
+
+        .logo-ball::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: #fff;
+            border: 1.5px solid #111;
+        }
+
+        /* ── CONTENT ── */
+        .content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-top: 20px;
+            animation: fadeSlideIn 0.9s 0.2s ease both;
+        }
+
+        .gen-label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: rgba(0, 0, 0, 0.55);
+            margin-bottom: 12px;
+        }
+
+        .pokemon-name {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(80px, 11vw, 130px);
+            line-height: 0.9;
+            color: var(--black);
+            letter-spacing: -1px;
+            margin-bottom: 28px;
+        }
+
+        .description {
+            font-size: 14.5px;
+            line-height: 1.75;
+            color: rgba(0, 0, 0, 0.7);
+            max-width: 340px;
+            margin-bottom: 40px;
+        }
+
+        .counter {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--black);
+            letter-spacing: 1px;
+        }
+
+        .counter-line {
+            width: 36px;
+            height: 2px;
+            background: var(--black);
+        }
+
+        /* ── RIGHT PANEL ── */
+        .right {
+            background: var(--cream);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeSlideRight 0.8s 0.15s ease both;
+        }
+
+        @keyframes fadeSlideRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Hamburger */
+        .hamburger {
+            position: absolute;
+            top: 44px;
+            right: 44px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 26px;
+            height: 2.5px;
+            background: var(--black);
+            border-radius: 2px;
+            transition: transform 0.2s;
+        }
+
+        .hamburger:hover span:nth-child(2) {
+            transform: scaleX(0.65);
+        }
+
+        /* Nav dots */
+        .nav-dots {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.18);
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .dot.active {
+            background: var(--black);
+            transform: scale(1.25);
+        }
+
+        .dot:hover {
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        /* ── PIKACHU SVG ── */
+        .pikachu-wrap {
+            position: absolute;
+            left: -110px;
+            top: 50%;
+            transform: translateY(-52%);
+            width: 520px;
+            height: 520px;
+            animation: float 3.5s ease-in-out infinite;
+            filter: drop-shadow(12px 20px 28px rgba(0, 0, 0, 0.15));
+            z-index: 10;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(-52%);
+            }
+
+            50% {
+                transform: translateY(-56%);
+            }
+        }
+
+        .pikachu-wrap svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Type badge */
+        .type-badge {
+            position: absolute;
+            top: 44px;
+            left: 36px;
+            background: rgba(0, 0, 0, 0.08);
+            border-radius: 20px;
+            padding: 5px 14px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: rgba(0, 0, 0, 0.5);
+            text-transform: uppercase;
+        }
+
+        /* Stats pills */
+        .stats {
+            position: absolute;
+            bottom: 40px;
+            right: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            align-items: flex-end;
+        }
+
+        .stat-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: rgba(0, 0, 0, 0.45);
+            text-transform: uppercase;
+        }
+
+        .stat-bar {
+            width: 60px;
+            height: 3px;
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .stat-fill {
+            height: 100%;
+            background: var(--yellow-dark);
+            border-radius: 2px;
+        }
+
+        /* Number tag */
+        .number-tag {
+            position: absolute;
+            bottom: 40px;
+            left: 36px;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 72px;
+            color: rgba(0, 0, 0, 0.06);
+            line-height: 1;
+            letter-spacing: -2px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+
+        <!-- LEFT PANEL -->
+        <div class="left">
+            <div class="logo">
+                <span class="logo-text">Pokémon</span>
+                <div class="logo-ball"></div>
+            </div>
+
+            <div class="content">
+                <p class="gen-label">Pokemon Gen I</p>
+                <h1 class="pokemon-name">Pikachu</h1>
+                <p class="description">
+                    Pikachu is an Electric-type Pokémon introduced in Generation I.
+                    Pikachu are small, chubby, and incredibly cute mouse-like Pokémon.
+                    They are almost completely covered by yellow fur.
+                </p>
+                <div class="counter">
+                    <div class="counter-line"></div>
+                    <span>01 / 08</span>
+                </div>
+            </div>
+
+            <div class="pokeball-center"></div>
+        </div>
+
+        <!-- RIGHT PANEL -->
+        <div class="right">
+            <div class="type-badge">⚡ Electric</div>
+
+            <div class="hamburger">
+                <span></span><span></span><span></span>
+            </div>
+
+            <!-- Pikachu SVG illustration -->
+            <div class="pikachu-wrap">
+                <svg viewBox="0 0 400 420" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Ear Left -->
+                    <ellipse cx="130" cy="68" rx="28" ry="55" fill="#FFCB05" transform="rotate(-15 130 68)" />
+                    <ellipse cx="128" cy="54" rx="14" ry="32" fill="#1a1a1a" transform="rotate(-15 128 54)" />
+                    <!-- Ear Right -->
+                    <ellipse cx="270" cy="68" rx="28" ry="55" fill="#FFCB05" transform="rotate(15 270 68)" />
+                    <ellipse cx="272" cy="54" rx="14" ry="32" fill="#1a1a1a" transform="rotate(15 272 54)" />
+
+                    <!-- Body -->
+                    <ellipse cx="200" cy="270" rx="105" ry="95" fill="#FFCB05" />
+
+                    <!-- Head -->
+                    <circle cx="200" cy="160" r="105" fill="#FFCB05" />
+
+                    <!-- Cheeks -->
+                    <circle cx="130" cy="188" r="26" fill="#FF6B6B" opacity="0.9" />
+                    <circle cx="270" cy="188" r="26" fill="#FF6B6B" opacity="0.9" />
+
+                    <!-- Eyes -->
+                    <ellipse cx="165" cy="148" rx="18" ry="20" fill="#1a1a1a" />
+                    <ellipse cx="235" cy="148" rx="18" ry="20" fill="#1a1a1a" />
+                    <!-- Eye shine -->
+                    <circle cx="172" cy="142" r="6" fill="white" />
+                    <circle cx="242" cy="142" r="6" fill="white" />
+
+                    <!-- Nose -->
+                    <ellipse cx="200" cy="172" rx="7" ry="5" fill="#1a1a1a" />
+
+                    <!-- Mouth – happy -->
+                    <path d="M180 185 Q200 210 220 185" stroke="#1a1a1a" stroke-width="3.5" fill="none"
+                        stroke-linecap="round" />
+                    <!-- Tongue -->
+                    <ellipse cx="200" cy="203" rx="13" ry="9" fill="#FF6B6B" />
+
+                    <!-- Belly -->
+                    <ellipse cx="200" cy="290" rx="60" ry="52" fill="#f5a623" opacity="0.35" />
+
+                    <!-- Front legs -->
+                    <ellipse cx="148" cy="340" rx="32" ry="22" fill="#FFCB05" transform="rotate(-25 148 340)" />
+                    <ellipse cx="252" cy="340" rx="32" ry="22" fill="#FFCB05" transform="rotate(25 252 340)" />
+
+                    <!-- Back feet -->
+                    <ellipse cx="160" cy="375" rx="30" ry="16" fill="#FFCB05" />
+                    <ellipse cx="240" cy="375" rx="30" ry="16" fill="#FFCB05" />
+                    <!-- Toes -->
+                    <ellipse cx="140" cy="383" rx="10" ry="7" fill="#FFCB05" />
+                    <ellipse cx="162" cy="388" rx="10" ry="7" fill="#FFCB05" />
+                    <ellipse cx="184" cy="385" rx="10" ry="7" fill="#FFCB05" />
+                    <ellipse cx="216" cy="385" rx="10" ry="7" fill="#FFCB05" />
+                    <ellipse cx="238" cy="388" rx="10" ry="7" fill="#FFCB05" />
+                    <ellipse cx="260" cy="383" rx="10" ry="7" fill="#FFCB05" />
+
+                    <!-- Arms -->
+                    <ellipse cx="108" cy="258" rx="28" ry="18" fill="#FFCB05" transform="rotate(30 108 258)" />
+                    <ellipse cx="292" cy="258" rx="28" ry="18" fill="#FFCB05" transform="rotate(-30 292 258)" />
+                    <!-- Hands -->
+                    <circle cx="90" cy="274" r="14" fill="#FFCB05" />
+                    <circle cx="310" cy="274" r="14" fill="#FFCB05" />
+
+                    <!-- Tail – lightning bolt -->
+                    <polygon points="320,290 355,240 375,260 340,200 380,200 320,310" fill="#FFCB05" stroke="#e8a800"
+                        stroke-width="2" />
+                    <!-- Tail base brown -->
+                    <rect x="308" y="290" width="20" height="18" rx="4" fill="#b5651d" />
+
+                    <!-- Back stripe -->
+                    <path d="M160 230 Q200 220 240 230" stroke="#b5651d" stroke-width="6" fill="none"
+                        stroke-linecap="round" opacity="0.5" />
+                </svg>
+            </div>
+
+            <!-- Nav dots -->
+            <div class="nav-dots">
+                <div class="dot active"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats">
+                <div class="stat-row">
+                    HP
+                    <div class="stat-bar">
+                        <div class="stat-fill" style="width:70%"></div>
+                    </div>
+                </div>
+                <div class="stat-row">
+                    ATK
+                    <div class="stat-bar">
+                        <div class="stat-fill" style="width:55%"></div>
+                    </div>
+                </div>
+                <div class="stat-row">
+                    SPD
+                    <div class="stat-bar">
+                        <div class="stat-fill" style="width:90%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Big number -->
+            <div class="number-tag">#025</div>
+        </div>
+
+    </div>
+
+    <script>
+        // Dot navigation
+        const dots = document.querySelectorAll('.dot');
+        dots.forEach((dot, i) => {
+            dot.addEventListener('click', () => {
+                dots.forEach(d => d.classList.remove('active'));
+                dot.classList.add('active');
+            });
+        });
+    </script>
+</body>
+
+</html>

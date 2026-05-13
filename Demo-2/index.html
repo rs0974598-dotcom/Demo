@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>loomé. — Cotton Twill Scarf</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="page">
+
+    <!-- ══ NAV ══ -->
+    <nav>
+      <a class="logo" href="#">loom<span>é</span>.</a>
+
+      <ul class="nav-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#" class="active">Shop</a></li>
+        <li><a href="#">Collection</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <button class="cart-btn" aria-label="Cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <path d="M16 10a4 4 0 01-8 0" />
+          </svg>
+          <span class="cart-badge">2</span>
+        </button>
+        <button class="menu-btn" aria-label="Menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ══ MAIN ══ -->
+    <main>
+
+      <!-- LEFT: Info -->
+      <section class="product-info">
+
+        <div class="collection-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 22C6 16 2 12.5 2 8a6 6 0 0110-4.47A6 6 0 0122 8c0 4.5-4 8-10 14z" />
+          </svg>
+          New Collection
+        </div>
+
+        <h1 class="product-title">a cotton<br>weave</h1>
+        <div class="title-divider"></div>
+
+        <p class="product-desc">
+          Crafted from 100% organic cotton with a soft, breathable feel.
+          Perfect for all seasons and everyday elegance.
+        </p>
+
+        <p class="colors-label">Colors</p>
+        <div class="color-swatches">
+          <div class="swatch swatch-olive active" title="Olive" onclick="selectSwatch(this)"></div>
+          <div class="swatch swatch-cream" title="Cream" onclick="selectSwatch(this)"></div>
+          <div class="swatch swatch-pink" title="Rose" onclick="selectSwatch(this)"></div>
+        </div>
+
+        <div class="details-heading">Details</div>
+        <p class="details-text">
+          Lorem ipsum dolor sit amet, consectetur adipisicing elit. Accusamus,
+          sapiente. Ipsam maiores nemo, quidem veniam et atque suscipit, saepe
+          doloribus ab molestiae deserunt? Totam natus eligendi neque.
+        </p>
+
+        <div class="features">
+          <div class="feature-item">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 8v4l3 3" />
+              </svg>
+            </div>
+            <div class="feature-label">Organic<br>Cotton</div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M3 6h18M3 12h18M3 18h18" />
+              </svg>
+            </div>
+            <div class="feature-label">Soft &amp;<br>Lightweight</div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+              </svg>
+            </div>
+            <div class="feature-label">Handmade<br>Weave</div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- CENTER: Gallery -->
+      <section class="product-gallery">
+
+        <div class="main-image-wrap">
+          <span class="vertical-label">cotton twill scarf</span>
+
+          <div class="price-tag">$488</div>
+
+          <div class="rating-tag">
+            Rating
+            <div class="stars">
+              <span class="star">★</span>
+              <span class="star">★</span>
+              <span class="star">★</span>
+              <span class="star">★</span>
+              <span class="star" style="opacity:0.3">★</span>
+            </div>
+          </div>
+
+          <img id="mainImg" src="https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?w=900&auto=format&fit=crop"
+            alt="Cotton Twill Scarf" />
+
+          <button class="add-to-bag" id="addBtn" onclick="addToBag()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <path d="M16 10a4 4 0 01-8 0" />
+            </svg>
+            Add to bag
+          </button>
+        </div>
+
+        <!-- Trust bar -->
+        <div class="trust-bar">
+          <div class="trust-item">
+            <div class="trust-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+            </div>
+            <div class="trust-text">
+              <strong>Secure Payment</strong>
+              <span>256-bit SSL</span>
+            </div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="1" y="3" width="15" height="13" rx="1" />
+                <path
+                  d="M16 8h4l3 3v5h-7V8zM5.5 21a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM18.5 21a1.5 1.5 0 100-3 1.5 1.5 0 000 3z" />
+              </svg>
+            </div>
+            <div class="trust-text">
+              <strong>Free Shipping</strong>
+              <span>Over $100</span>
+            </div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M1 4v6h6M23 20v-6h-6" />
+                <path d="M20.5 9A9 9 0 005.6 5.6L1 10M23 14l-4.6 4.4A9 9 0 013.5 15" />
+              </svg>
+            </div>
+            <div class="trust-text">
+              <strong>Easy Returns</strong>
+              <span>30 Days</span>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- RIGHT: Thumbnails -->
+      <aside class="thumbnails">
+        <div class="thumb active"
+          onclick="switchImg(this,'https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?w=900&auto=format&fit=crop')">
+          <img src="https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?w=200&auto=format&fit=crop"
+            alt="look 1" />
+        </div>
+        <div class="thumb"
+          onclick="switchImg(this,'https://i.pinimg.com/474x/f7/d9/3b/f7d93b1a0870925e9ad23f53cd5df07e.jpg')">
+          <img src="https://i.pinimg.com/474x/f7/d9/3b/f7d93b1a0870925e9ad23f53cd5df07e.jpg" alt="look 2" />
+        </div>
+        <div class="thumb"
+          onclick="switchImg(this,'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=900&auto=format&fit=crop')">
+          <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=200&auto=format&fit=crop"
+            alt="look 3" />
+        </div>
+        <div class="thumb"
+          onclick="switchImg(this,'https://images.unsplash.com/photo-1559181567-c3190ca9959b?w=900&auto=format&fit=crop')">
+          <img src="https://images.unsplash.com/photo-1559181567-c3190ca9959b?w=200&auto=format&fit=crop"
+            alt="look 4" />
+        </div>
+      </aside>
+
+    </main>
+
+  </div><!-- /.page -->
+
+  <script>
+    function selectSwatch(el) {
+      document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    function switchImg(thumbEl, src) {
+      document.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
+      thumbEl.classList.add('active');
+      const img = document.getElementById('mainImg');
+      img.style.transition = 'opacity 0.3s';
+      img.style.opacity = '0';
+      setTimeout(() => { img.src = src; img.style.opacity = '1'; }, 300);
+    }
+
+    function addToBag() {
+      const btn = document.getElementById('addBtn');
+      btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Added!`;
+      btn.style.background = 'var(--accent-light)';
+      setTimeout(() => {
+        btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>Add to bag`;
+        btn.style.background = '';
+      }, 2000);
+    }
+  </script>
+</body>
+
+</html>
