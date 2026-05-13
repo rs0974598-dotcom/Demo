@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pokémon — Pikachu</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700;900&family=Barlow+Condensed:wght@700;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <div class="page-wrapper">
+
+    <!-- ── NAV ── -->
+    <nav class="navbar">
+      <div class="logo">
+        <span class="logo-text">POKÉMON</span>
+      </div>
+      <button class="hamburger" aria-label="Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+
+    <!-- ── HERO ── -->
+    <main class="hero">
+
+      <!-- LEFT PANEL -->
+      <section class="panel panel--left">
+
+        <!-- Pokéball watermark -->
+        <div class="pokeball-bg" aria-hidden="true">
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" fill="none">
+            <circle cx="100" cy="100" r="95" stroke="currentColor" stroke-width="6"/>
+            <line x1="5" y1="100" x2="195" y2="100" stroke="currentColor" stroke-width="6"/>
+            <circle cx="100" cy="100" r="28" stroke="currentColor" stroke-width="6"/>
+            <circle cx="100" cy="100" r="14" fill="currentColor"/>
+          </svg>
+        </div>
+
+        <div class="left-content">
+          <p class="gen-label">POKEMON GEN I</p>
+          <h1 class="pokemon-name">Pikachu</h1>
+          <p class="pokemon-desc">
+            Pikachu is an Electric-type Pokémon introduced
+            in Generation I. Pikachu are small, chubby,
+            and incredibly cute mouse-like Pokémon.
+            They are almost completely covered by
+            yellow fur.
+          </p>
+          <div class="counter">
+            <span class="counter-line"></span>
+            <span class="counter-text">01 / 08</span>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- RIGHT PANEL -->
+      <section class="panel panel--right">
+        <!-- dots nav -->
+        <nav class="dots-nav" aria-label="Slides">
+          <span class="dot dot--active"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </nav>
+      </section>
+
+      <!-- Pikachu image — overlaps both panels -->
+      <div class="pokemon-img-wrap" aria-label="Pikachu">
+        <img
+          src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png"
+          alt="Pikachu"
+          class="pokemon-img"
+        />
+      </div>
+
+    </main>
+
+  </div>
+
+</body>
+</html>
